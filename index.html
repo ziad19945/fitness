@@ -5,157 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>برنامجي الرياضي</title>
 <style>
-  :root{ --blue:#1F3B6D; --line:#bbb; }
-  *{ -webkit-tap-highlight-color: transparent; }
-  body{ font-family: Arial, "Segoe UI", sans-serif; margin:0; padding:8px 8px 60px; background:#f5f7fa; color:#111; }
-  h1{ color:var(--blue); font-size:17px; margin:6px 0; text-align:center; }
-  .toolbar{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:6px; }
-  .toolbar button{ padding:6px 10px; font-size:12px; border-radius:6px; border:1px solid #999; background:#fff; cursor:pointer; }
-  .tabs{ display:flex; gap:4px; margin-bottom:6px; flex-wrap:wrap; justify-content:center; }
-  .tabs button{ padding:8px 12px; border:none; border-radius:6px; background:#e0e7ff; cursor:pointer; font-size:14px; }
-  .tabs button.active{ background:var(--blue); color:#fff; }
-  .tab-content{ display:none; }
-  .tab-content.active{ display:block; }
-  table{ width:100%; border-collapse:collapse; margin-top:6px; font-size:13px; background:#fff; }
-  th,td{ border:1px solid var(--line); padding:6px 4px; text-align:center; }
-  th{ background:#D0D7E5; }
-  .table-wrap{ overflow-x:auto; }
-  .table-wrap table{ min-width:520px; }
-  .form-box{ background:#fff; border:1px solid #ccc; padding:8px; border-radius:8px; margin-top:8px; }
-  .form-row{ display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; align-items:center; }
-  label{ font-size:13px; }
-  input,select{ padding:6px; font-size:14px; border:1px solid #999; border-radius:4px; width:100%; box-sizing:border-box; }
-  input[type=date]{ width:auto; font-size:12px; padding:3px; }
-  button.action{ padding:8px 12px; border-radius:6px; border:1px solid #888; background:#C8F7C5; cursor:pointer; font-size:13px; }
-  button.del{ background:#FFB3B3; }
-  button.warn{ background:#FFF3B0; }
-  button.info{ background:#B0E0E6; }
-  .card{ background:#fff; border:1px solid #ccc; border-radius:8px; padding:8px; margin:6px 0; }
-  .card h3{ margin:0; color:var(--blue); font-size:15px; }
-  .card p{ margin:3px 0; font-size:13px; }
-  .card-head{ display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
-  .btns{ display:flex; gap:4px; flex-wrap:wrap; margin-top:6px; }
-  .muted{ color:#777; font-size:12px; }
-  .empty{ background:#fff; border:1px dashed #bbb; border-radius:8px; padding:12px; text-align:center; color:#777; font-size:13px; margin-top:8px; }
-  .due{ background:#FFD6A5; padding:6px; border-radius:6px; margin:6px 0; font-weight:bold; font-size:13px; }
-  .due.soft{ background:#B0E0E6; font-weight:normal; }
-  .badge{ display:inline-block; padding:2px 7px; border-radius:10px; font-size:11px; }
-  .badge.late{ background:#FFB3B3; }
-  .badge.today{ background:#FFD6A5; }
-  .badge.soon{ background:#C8F7C5; }
-  .badge.neutral{ background:#eee; color:#666; }
-  .hidden{ display:none !important; }
-  .modal{ position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.45);
-          display:flex; align-items:center; justify-content:center; padding:12px; z-index:50; }
-  .modal-box{ background:#fff; border-radius:10px; padding:12px; width:100%; max-width:520px; }
-  .modal-box textarea{ width:100%; font-size:12px; font-family:monospace; box-sizing:border-box;
-                       padding:6px; border:1px solid #999; border-radius:6px; }
-  #toast{ position:fixed; bottom:16px; left:50%; transform:translateX(-50%) translateY(20px);
-          background:var(--blue); color:#fff; padding:8px 16px; border-radius:20px; font-size:13px;
-          opacity:0; transition:.25s; pointer-events:none; z-index:60; }
-  #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  body { font-family: Arial, sans-serif; margin: 0; padding: 8px; background: #f5f7fa; }
+  h1 { color: #1F3B6D; font-size: 18px; margin: 6px 0; text-align: center; }
+  .player-box { background: #e8f0f8; padding: 8px; border-radius: 8px; margin-bottom: 8px; text-align: center; }
+  .player-box input { width: 60%; padding: 6px; font-size: 15px; text-align: center; border: 1px solid #999; border-radius: 4px; }
+  .tabs { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; justify-content: center; }
+  .tabs button { padding: 8px 12px; border: none; border-radius: 6px; background: #e0e7ff; cursor: pointer; font-size: 14px; }
+  .tabs button.active { background: #1F3B6D; color: #fff; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 13px; background: #fff; }
+  th, td { border: 1px solid #bbb; padding: 6px; text-align: center; }
+  th { background: #D0D7E5; }
+  .form-box { background: #fff; border: 1px solid #ccc; padding: 8px; border-radius: 8px; margin-top: 8px; }
+  .form-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; align-items: center; }
+  label { font-size: 13px; }
+  input, select { padding: 6px; font-size: 14px; border: 1px solid #999; border-radius: 4px; width: 100%; box-sizing: border-box; }
+  button.action { padding: 8px 12px; border-radius: 6px; border: 1px solid #888; background: #C8F7C5; cursor: pointer; font-size: 13px; }
+  button.del { background: #FFB3B3; }
+  button.warn { background: #FFF3B0; }
+  button.info { background: #B0E0E6; }
+  .card { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 8px; margin: 6px 0; }
+  .card h3 { margin: 0 0 4px 0; color: #1F3B6D; font-size: 15px; }
+  .card p { margin: 2px 0; font-size: 13px; }
+  .due { background: #FFD6A5; padding: 6px; border-radius: 6px; margin: 6px 0; font-weight: bold; }
+  .top-actions { display: flex; gap: 6px; margin-bottom: 8px; justify-content: center; flex-wrap: wrap; }
+  .top-actions button { padding: 8px 14px; border-radius: 6px; border: 1px solid #888; background: #fff; cursor: pointer; font-size: 13px; }
+  .top-actions button.pdf { background: #FFE4E1; }
+  .top-actions button.word { background: #C8E6C9; }
 </style>
 </head>
 <body>
 
-<h1>برنامجي الرياضي (تمارين - غذاء - فيتامينات - هرمونات)</h1>
+<h1>برنامجي الرياضي</h1>
 
-<div class="toolbar">
-  <button data-act="export">💾 نسخة احتياطية</button>
-  <button data-act="import">📥 استيراد</button>
-  <button data-act="reset">♻️ استعادة الافتراضي</button>
+<div class="player-box">
+  <label>اسم اللاعب: <input id="playerName" placeholder="اكتب اسمك هنا" oninput="savePlayerName()"></label>
+</div>
+
+<div class="top-actions">
+  <button class="pdf" onclick="exportPDF()">📄 تصدير PDF</button>
+  <button class="word" onclick="exportWord()">📝 تصدير Word</button>
+  <button onclick="clearAll()">🗑️ مسح الكل</button>
 </div>
 
 <div id="dueBox"></div>
 
 <div class="tabs">
-  <button data-act="tab" data-tab="meals" id="tab-meals" class="active">النظام الغذائي</button>
-  <button data-act="tab" data-tab="vits"  id="tab-vits">الفيتامينات</button>
-  <button data-act="tab" data-tab="horm"  id="tab-horm">سايكل الهرمون</button>
-  <button data-act="tab" data-tab="train" id="tab-train">التمارين</button>
+  <button onclick="showTab('meals')" id="tab-meals" class="active">النظام الغذائي</button>
+  <button onclick="showTab('vits')" id="tab-vits">الفيتامينات</button>
+  <button onclick="showTab('stero')" id="tab-stero">ستيرويد</button>
+  <button onclick="showTab('train')" id="tab-train">التمارين</button>
 </div>
 
-<!-- ============ الغذاء ============ -->
+<!-- الغذاء -->
 <div id="meals" class="tab-content active">
-  <div class="form-box" id="mealForm">
-    <h3 id="mealFormTitle">إضافة وجبة</h3>
+  <div class="form-box">
+    <h3>إضافة وجبة</h3>
     <div class="form-row"><label>الوجبة: <input id="meal-title"></label></div>
     <div class="form-row"><label>المكونات: <input id="meal-content"></label></div>
-    <div class="form-row">
-      <label>السعرات: <input id="meal-cal" type="number" inputmode="numeric"></label>
-      <label>البروتين: <input id="meal-prot" type="number" inputmode="numeric"></label>
-    </div>
-    <div class="btns">
-      <button class="action" data-act="save-meal" id="mealSaveBtn">إضافة</button>
-      <button class="action warn hidden" data-act="cancel-meal" id="mealCancelBtn">إلغاء التعديل</button>
-    </div>
+    <div class="form-row"><label>السعرات: <input id="meal-cal" type="number"></label>
+      <label>البروتين: <input id="meal-prot" type="number"></label></div>
+    <button class="action" onclick="addMeal()">إضافة</button>
   </div>
   <div id="mealsList"></div>
 </div>
 
-<!-- ============ الفيتامينات ============ -->
+<!-- الفيتامينات -->
 <div id="vits" class="tab-content">
-  <div class="form-box" id="vitForm">
-    <h3 id="vitFormTitle">إضافة مكمل</h3>
+  <div class="form-box">
+    <h3>إضافة مكمل</h3>
     <div class="form-row"><label>الاسم: <input id="vit-name"></label></div>
     <div class="form-row"><label>وقت الأخذ: <input id="vit-timing"></label></div>
-    <div class="btns">
-      <button class="action" data-act="save-vit" id="vitSaveBtn">إضافة</button>
-      <button class="action warn hidden" data-act="cancel-vit" id="vitCancelBtn">إلغاء التعديل</button>
-    </div>
+    <button class="action" onclick="addVit()">إضافة</button>
   </div>
   <div id="vitsList"></div>
 </div>
 
-<!-- ============ الهرمونات ============ -->
-<div id="horm" class="tab-content">
-  <div class="form-box" id="hormForm">
-    <h3 id="hormFormTitle">إضافة هرمون/جرعة</h3>
-    <div class="form-row"><label>الاسم: <input id="h-name"></label></div>
-    <div class="form-row"><label>الجرعة: <input id="h-dose"></label></div>
-    <div class="form-row"><label>كل كم يوم: <input id="h-freq" type="number" inputmode="numeric"></label></div>
-    <div class="btns">
-      <button class="action" data-act="save-horm" id="hormSaveBtn">إضافة</button>
-      <button class="action warn hidden" data-act="cancel-horm" id="hormCancelBtn">إلغاء التعديل</button>
-    </div>
+<!-- ستيرويد -->
+<div id="stero" class="tab-content">
+  <div class="form-box">
+    <h3>إضافة ستيرويد</h3>
+    <div class="form-row"><label>الاسم: <input id="s-name"></label></div>
+    <div class="form-row"><label>الجرعة: <input id="s-dose"></label></div>
+    <div class="form-row"><label>كل كم يوم: <input id="s-freq" type="number"></label></div>
+    <button class="action" onclick="addStero()">إضافة</button>
   </div>
-  <div id="hormList"></div>
+  <div id="steroList"></div>
 </div>
 
-<!-- ============ التمارين ============ -->
+<!-- التمارين -->
 <div id="train" class="tab-content">
-  <div class="form-box" id="exForm">
-    <h3 id="exFormTitle">إضافة تمرين</h3>
-    <div class="form-row"><label>اليوم: <select id="t-day"></select></label></div>
+  <div class="form-box">
+    <h3>إضافة تمرين</h3>
+    <div class="form-row"><label>اليوم: <select id="t-day">
+      <option>اليوم الأول</option><option>اليوم الثاني</option>
+      <option>اليوم الثالث</option><option>اليوم الرابع</option>
+      <option>اليوم الخامس</option>
+    </select></label></div>
     <div class="form-row"><label>التمرين: <input id="t-ex"></label></div>
     <div class="form-row"><label>العدّات: <input id="t-sets"></label></div>
-    <div class="btns">
-      <button class="action" data-act="save-ex" id="exSaveBtn">إضافة</button>
-      <button class="action warn hidden" data-act="cancel-ex" id="exCancelBtn">إلغاء التعديل</button>
-    </div>
-  </div>
-  <div class="form-box">
-    <h3>إدارة الأيام</h3>
-    <div class="form-row">
-      <label>اسم يوم جديد: <input id="new-day" placeholder="مثال: اليوم السادس"></label>
-    </div>
-    <div class="btns"><button class="action" data-act="add-day">إضافة يوم</button></div>
+    <button class="action" onclick="addEx()">إضافة</button>
   </div>
   <div id="trainList"></div>
-</div>
-
-<!-- ============ نافذة النسخ الاحتياطي ============ -->
-<div id="modal" class="modal hidden">
-  <div class="modal-box">
-    <h3 id="modalTitle">نسخة احتياطية</h3>
-    <p class="muted" id="modalHint"></p>
-    <textarea id="modalText" rows="10"></textarea>
-    <div class="btns">
-      <button class="action" data-act="modal-copy">نسخ</button>
-      <button class="action info" data-act="modal-import">استيراد من النص</button>
-      <button class="action warn" data-act="modal-close">إغلاق</button>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -178,7 +130,7 @@ const DEFAULTS = {
     ["فيتامين B6","قبل النوم"],["كلوتامين","قبل النوم"],["زنك","قبل النوم"],
     ["أشوكندا صبح","صبح"],["أشوكندا ضهر","ضهر"],["أشوكندا قبل نوم","قبل النوم"]
   ],
-  horm: [
+  stero: [
     ["تست (سبت)","1 سي سي",7],["تست (ثلاثاء)","1 سي سي",7],["تست (خميس)","نصف سي سي",7],
     ["بولدنون","1 سي سي",3],["ديكا فاست","نصف سي سي",1],["دوستنكس","نصف حبة",3],
     ["أرميدكس","حبة",2],["كروث","10 شخوط صبح + 10 أثناء التمرين",1]
@@ -197,7 +149,8 @@ const DEFAULTS = {
     ],
     "اليوم الثالث": [["يوم راحة",""]],
     "اليوم الرابع": [
-      ["نشر دمبلص منحني مطرقة","3 × 10"],["نشر حبل للأمام واقف + نشر بار وسط للأمام مقلوب","3 × 7"],
+      ["نشر دمبلص منحني مطرقة","3 × 10"],
+      ["نشر حبل للأمام واقف + نشر بار وسط للأمام مقلوب","3 × 7"],
       ["نشر سلك مفرد للجانب","4 × 8"],["بريس سمث أمامي وسط","3 × 10"],
       ["بريس دمبلص جالس","4 × 7"],["تراي بكرة محدبة","3 × 10"],
       ["تراي بار وسط مستوي","4 × 15"],["تراي دبس همر","3 × 8"]
@@ -209,678 +162,270 @@ const DEFAULTS = {
   }
 };
 
-const STORAGE_KEY = "fit_v2";
-const $   = id => document.getElementById(id);
-const val = id => ($(id).value || "").trim();
-const str = v => (v == null ? "" : String(v));
+function loadData(key, fallback) {
+  try { const d = localStorage.getItem("fit_" + key); return d ? JSON.parse(d) : fallback; }
+  catch(e) { return fallback; }
+}
+function saveData(key, data) { localStorage.setItem("fit_" + key, JSON.stringify(data)); }
+function todayStr() { return new Date().toISOString().slice(0,10); }
 
-function esc(s){
-  return str(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function pad(n){ return String(n).padStart(2,"0"); }
-function toStr(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
-function todayStr(){ return toStr(new Date()); }
-function parseDate(s){
-  if(!s) return null;
-  const p = String(s).split("-");
-  if(p.length !== 3) return null;
-  const d = new Date(+p[0], +p[1]-1, +p[2]);
-  return isNaN(d.getTime()) ? null : d;
-}
-function addDays(s, n){ const d = parseDate(s) || new Date(); d.setDate(d.getDate()+n); return toStr(d); }
-function dayDiff(from, to){
-  const a = parseDate(from), b = parseDate(to);
-  if(!a || !b) return null;
-  return Math.round((b - a) / 86400000);
+let meals = loadData("meals", DEFAULTS.meals);
+let vits = loadData("vits", DEFAULTS.vits.map(v => [v[0], v[1], ""]));
+let stero = loadData("stero", DEFAULTS.stero.map(h => [h[0], h[1], h[2], "", ""]));
+let train = loadData("train", DEFAULTS.train);
+let playerName = loadData("player", "");
+
+document.getElementById("playerName").value = playerName;
+
+function savePlayerName() {
+  playerName = document.getElementById("playerName").value.trim();
+  saveData("player", playerName);
 }
 
-let toastTimer;
-function toast(msg){
-  let el = $("toast");
-  if(!el){ el = document.createElement("div"); el.id = "toast"; document.body.appendChild(el); }
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
-}
-
-function normalize(s){
-  s = s || {};
-  const meals = Array.isArray(s.meals)
-    ? s.meals.map(m => [str(m[0]), str(m[1]), str(m[2]), str(m[3])])
-    : DEFAULTS.meals.map(m => [m[0], m[1], "", ""]);
-
-  const vits = Array.isArray(s.vits)
-    ? s.vits.map(v => [str(v[0]), str(v[1]), str(v[2])])
-    : DEFAULTS.vits.map(v => [v[0], v[1], ""]);
-
-  const horm = Array.isArray(s.horm)
-    ? s.horm.map(h => [str(h[0]), str(h[1]), str(h[2]), str(h[3]), str(h[4])])
-    : DEFAULTS.horm.map(h => [h[0], h[1], String(h[2]), "", ""]);
-
-  let train;
-  if(s.train && typeof s.train === "object" && !Array.isArray(s.train)){
-    train = {};
-    Object.keys(s.train).forEach(d => {
-      train[d] = Array.isArray(s.train[d])
-        ? s.train[d].map(e => [str(e[0]), str(e[1])])
-        : [];
-    });
-  } else {
-    train = JSON.parse(JSON.stringify(DEFAULTS.train));
-  }
-
-  return { meals, vits, horm, train, activeTab: s.activeTab || "meals" };
-}
-
-function defaultState(){
-  return normalize({
-    meals: DEFAULTS.meals.map(m => [m[0], m[1], "", ""]),
-    vits:  DEFAULTS.vits.map(v => [v[0], v[1], ""]),
-    horm:  DEFAULTS.horm.map(h => [h[0], h[1], String(h[2]), "", ""]),
-    train: JSON.parse(JSON.stringify(DEFAULTS.train)),
-    activeTab: "meals"
-  });
-}
-
-function loadState(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw) return normalize(JSON.parse(raw));
-  }catch(e){}
-
-  try{
-    const keys = ["meals","vits","horm","train"];
-    if(keys.some(k => localStorage.getItem("fit_" + k))){
-      const old = {};
-      keys.forEach(k => {
-        try{ old[k] = JSON.parse(localStorage.getItem("fit_" + k)); }catch(_){}
-      });
-      return normalize(old);
-    }
-  }catch(e){}
-
-  return defaultState();
-}
-
-function save(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch(e){ toast("⚠️ تعذّر الحفظ في المتصفح"); }
-}
-
-let state     = loadState();
-let editMeal  = -1;
-let editVit   = -1;
-let editHorm  = -1;
-let editEx    = null;
-let modalMode = "export";
-
-function showTab(name){
+function showTab(name) {
   document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
   document.querySelectorAll(".tabs button").forEach(el => el.classList.remove("active"));
-  const content = $(name);
-  if(content) content.classList.add("active");
-  const btn = $("tab-" + name);
-  if(btn) btn.classList.add("active");
-  state.activeTab = name;
-  save();
+  document.getElementById(name).classList.add("active");
+  document.getElementById("tab-" + name).classList.add("active");
   renderAll();
 }
 
-function saveMeal(){
-  const title = val("meal-title"), content = val("meal-content");
-  const cal = val("meal-cal"), prot = val("meal-prot");
-  if(!title){ toast("اسم الوجبة مطلوب"); return; }
-
-  if(editMeal >= 0 && state.meals[editMeal]){
-    state.meals[editMeal] = [title, content, cal, prot];
-    editMeal = -1;
-    toast("تم تعديل الوجبة");
-  } else {
-    state.meals.push([title, content, cal, prot]);
-    toast("تمت إضافة الوجبة");
-  }
-  save();
-  clearMealForm();
+function addMeal() {
+  const title = document.getElementById("meal-title").value.trim();
+  const content = document.getElementById("meal-content").value.trim();
+  const cal = document.getElementById("meal-cal").value.trim();
+  const prot = document.getElementById("meal-prot").value.trim();
+  if (!title) { alert("اسم الوجبة مطلوب"); return; }
+  meals.push([title, content, cal, prot]);
+  saveData("meals", meals);
+  document.getElementById("meal-title").value = "";
+  document.getElementById("meal-content").value = "";
+  document.getElementById("meal-cal").value = "";
+  document.getElementById("meal-prot").value = "";
   renderMeals();
 }
 
-function clearMealForm(){
-  ["meal-title","meal-content","meal-cal","meal-prot"].forEach(id => $(id).value = "");
-  editMeal = -1;
-  $("mealFormTitle").textContent = "إضافة وجبة";
-  $("mealSaveBtn").textContent = "إضافة";
-  $("mealCancelBtn").classList.add("hidden");
-}
+function removeMeal(i) { meals.splice(i, 1); saveData("meals", meals); renderMeals(); }
 
-function startEditMeal(i){
-  const m = state.meals[i];
-  if(!m) return;
-  editMeal = i;
-  $("meal-title").value   = m[0] || "";
-  $("meal-content").value = m[1] || "";
-  $("meal-cal").value     = m[2] || "";
-  $("meal-prot").value    = m[3] || "";
-  $("mealFormTitle").textContent = "تعديل الوجبة";
-  $("mealSaveBtn").textContent = "حفظ التعديل";
-  $("mealCancelBtn").classList.remove("hidden");
-  $("mealForm").scrollIntoView({behavior:"smooth", block:"start"});
-}
-
-function moveMeal(i, dir){
-  const j = i + dir;
-  if(j < 0 || j >= state.meals.length) return;
-  const tmp = state.meals[i];
-  state.meals[i] = state.meals[j];
-  state.meals[j] = tmp;
-  save(); renderMeals();
-}
-
-function renderMeals(){
-  const box = $("mealsList");
-  if(!state.meals.length){ box.innerHTML = `<div class="empty">لا توجد وجبات. أضف وجبة جديدة.</div>`; return; }
-
-  let html = "", totalCal = 0, totalProt = 0;
-  state.meals.forEach((m, i) => {
-    totalCal  += parseInt(m[2] || 0) || 0;
-    totalProt += parseInt(m[3] || 0) || 0;
-    html += `<div class="card">
-      <div class="card-head">
-        <h3>${i+1}. ${esc(m[0])}</h3>
-        <div class="btns">
-          <button class="action info" data-act="up-meal" data-i="${i}" title="أعلى">▲</button>
-          <button class="action info" data-act="down-meal" data-i="${i}" title="أسفل">▼</button>
-          <button class="action info" data-act="edit-meal" data-i="${i}">تعديل</button>
-          <button class="action del"  data-act="del-meal"  data-i="${i}">حذف</button>
-        </div>
-      </div>
-      <p>${esc(m[1])}</p>
-      ${m[2] ? `<p class="muted">سعرات: ${esc(m[2])}</p>` : ""}
-      ${m[3] ? `<p class="muted">بروتين: ${esc(m[3])}</p>` : ""}
-    </div>`;
+function renderMeals() {
+  const box = document.getElementById("mealsList");
+  box.innerHTML = "";
+  meals.forEach((m, i) => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<h3>${m[0]}</h3>
+      <p>${m[1] || ""}</p>
+      ${m[2] ? `<p>سعرات: ${m[2]}</p>` : ""}
+      ${m[3] ? `<p>بروتين: ${m[3]}</p>` : ""}
+      <button class="action del" onclick="removeMeal(${i})">حذف</button>`;
+    box.appendChild(div);
   });
-
-  if(totalCal || totalProt){
-    html += `<div class="due soft">الإجمالي المسجّل: ${totalCal} سعرة — ${totalProt} غرام بروتين</div>`;
-  }
-  box.innerHTML = html;
 }
 
-function saveVit(){
-  const name = val("vit-name"), timing = val("vit-timing");
-  if(!name){ toast("اسم المكمل مطلوب"); return; }
-
-  if(editVit >= 0 && state.vits[editVit]){
-    const last = state.vits[editVit][2] || "";
-    state.vits[editVit] = [name, timing, last];
-    editVit = -1;
-    toast("تم التعديل");
-  } else {
-    state.vits.push([name, timing, ""]);
-    toast("تمت الإضافة");
-  }
-  save();
-  clearVitForm();
+function addVit() {
+  const name = document.getElementById("vit-name").value.trim();
+  const timing = document.getElementById("vit-timing").value.trim();
+  if (!name) { alert("اسم المكمل مطلوب"); return; }
+  vits.push([name, timing, ""]);
+  saveData("vits", vits);
+  document.getElementById("vit-name").value = "";
+  document.getElementById("vit-timing").value = "";
   renderVits();
 }
 
-function clearVitForm(){
-  $("vit-name").value = ""; $("vit-timing").value = "";
-  editVit = -1;
-  $("vitFormTitle").textContent = "إضافة مكمل";
-  $("vitSaveBtn").textContent = "إضافة";
-  $("vitCancelBtn").classList.add("hidden");
-}
+function markVit(i) { vits[i][2] = todayStr(); saveData("vits", vits); renderVits(); }
+function removeVit(i) { vits.splice(i, 1); saveData("vits", vits); renderVits(); }
 
-function startEditVit(i){
-  const v = state.vits[i];
-  if(!v) return;
-  editVit = i;
-  $("vit-name").value   = v[0] || "";
-  $("vit-timing").value = v[1] || "";
-  $("vitFormTitle").textContent = "تعديل المكمل";
-  $("vitSaveBtn").textContent = "حفظ التعديل";
-  $("vitCancelBtn").classList.remove("hidden");
-  $("vitForm").scrollIntoView({behavior:"smooth", block:"start"});
-}
-
-function renderVits(){
-  const box = $("vitsList");
-  if(!state.vits.length){ box.innerHTML = `<div class="empty">لا توجد مكملات.</div>`; return; }
-
-  const today = todayStr();
-  let html = `<div class="table-wrap"><table>
-    <tr><th>#</th><th>المكمل</th><th>وقت الأخذ</th><th>آخر مرة</th><th>الحالة</th><th>إجراء</th></tr>`;
-
-  state.vits.forEach((v, i) => {
-    const taken = (v[2] === today);
-    const status = taken
-      ? `<span class="badge soon">✓ تم اليوم</span>`
-      : (v[2] ? `<span class="badge late">لم يُؤخذ اليوم</span>` : `<span class="badge neutral">جديد</span>`);
-
-    html += `<tr>
-      <td>${i+1}</td>
-      <td>${esc(v[0])}</td>
-      <td>${esc(v[1] || "")}</td>
-      <td>${esc(v[2] || "-")}</td>
-      <td>${status}</td>
-      <td class="btns">
-        ${taken
-          ? `<button class="action warn" data-act="untake-vit" data-i="${i}">تراجع</button>`
-          : `<button class="action" data-act="take-vit" data-i="${i}">تم اليوم</button>`}
-        <button class="action info" data-act="edit-vit" data-i="${i}">تعديل</button>
-        <button class="action del"  data-act="del-vit"  data-i="${i}">حذف</button>
-      </td></tr>`;
+function renderVits() {
+  const box = document.getElementById("vitsList");
+  let html = `<table><tr><th>#</th><th>المكمل</th><th>وقت الأخذ</th><th>آخر مرة</th><th>إجراء</th></tr>`;
+  vits.forEach((v, i) => {
+    html += `<tr><td>${i+1}</td><td>${v[0]}</td><td>${v[1] || ""}</td>
+      <td>${v[2] || "-"}</td>
+      <td><button class="action" onclick="markVit(${i})">تم اليوم</button>
+          <button class="action del" onclick="removeVit(${i})">حذف</button></td></tr>`;
   });
-
-  html += `</table></div>`;
+  html += `</table>`;
   box.innerHTML = html;
 }
 
-function saveHorm(){
-  const name = val("h-name"), dose = val("h-dose");
-  const freq = parseInt(val("h-freq") || 0, 10) || 0;
-  if(!name){ toast("اسم الهرمون مطلوب"); return; }
-
-  if(editHorm >= 0 && state.horm[editHorm]){
-    const last = state.horm[editHorm][3] || "";
-    const next = state.horm[editHorm][4] || "";
-    state.horm[editHorm] = [name, dose, String(freq), last, next];
-    editHorm = -1;
-    toast("تم التعديل");
-  } else {
-    state.horm.push([name, dose, String(freq), "", ""]);
-    toast("تمت الإضافة");
-  }
-  save();
-  clearHormForm();
-  renderHorm();
+function addStero() {
+  const name = document.getElementById("s-name").value.trim();
+  const dose = document.getElementById("s-dose").value.trim();
+  const freq = parseInt(document.getElementById("s-freq").value || 0);
+  if (!name) { alert("اسم الستيرويد مطلوب"); return; }
+  stero.push([name, dose, freq, "", ""]);
+  saveData("stero", stero);
+  document.getElementById("s-name").value = "";
+  document.getElementById("s-dose").value = "";
+  document.getElementById("s-freq").value = "";
+  renderStero();
 }
 
-function clearHormForm(){
-  ["h-name","h-dose","h-freq"].forEach(id => $(id).value = "");
-  editHorm = -1;
-  $("hormFormTitle").textContent = "إضافة هرمون/جرعة";
-  $("hormSaveBtn").textContent = "إضافة";
-  $("hormCancelBtn").classList.add("hidden");
+function markStero(i) {
+  const freq = parseInt(stero[i][2] || 0);
+  const today = new Date();
+  const next = freq ? new Date(today.getTime() + freq * 86400000).toISOString().slice(0,10) : "";
+  stero[i][3] = todayStr();
+  stero[i][4] = next;
+  saveData("stero", stero);
+  renderStero();
+  alert("تم تسجيل الجرعة. الجرعة الجاية: " + (next || "غير محدد"));
 }
 
-function startEditHorm(i){
-  const h = state.horm[i];
-  if(!h) return;
-  editHorm = i;
-  $("h-name").value = h[0] || "";
-  $("h-dose").value = h[1] || "";
-  $("h-freq").value = h[2] || "";
-  $("hormFormTitle").textContent = "تعديل الهرمون";
-  $("hormSaveBtn").textContent = "حفظ التعديل";
-  $("hormCancelBtn").classList.remove("hidden");
-  $("hormForm").scrollIntoView({behavior:"smooth", block:"start"});
-}
+function removeStero(i) { stero.splice(i, 1); saveData("stero", stero); renderStero(); }
 
-function logHorm(i){
-  const h = state.horm[i];
-  if(!h) return;
-  const freq = parseInt(h[2] || 0, 10) || 0;
-  const today = todayStr();
-  h[3] = today;
-  h[4] = freq ? addDays(today, freq) : "";
-  save(); renderHorm();
-  toast("تم تسجيل الجرعة");
-}
-
-function hormStatus(h){
-  if(!h[4]) return { cls:"neutral", text:"غير محدد" };
-  const d = dayDiff(todayStr(), h[4]);
-  if(d === null) return { cls:"neutral", text:"غير محدد" };
-  if(d < 0)  return { cls:"late",  text:`متأخرة ${Math.abs(d)} يوم` };
-  if(d === 0) return { cls:"today", text:"مستحقة اليوم" };
-  return { cls:"soon", text:`بعد ${d} يوم` };
-}
-
-function renderHorm(){
-  const box = $("hormList");
-  if(!state.horm.length){ box.innerHTML = `<div class="empty">لا توجد جرعات مسجلة.</div>`; renderDue(); return; }
-
-  let html = `<div class="table-wrap"><table>
-    <tr><th>#</th><th>الاسم</th><th>الجرعة</th><th>كل كم يوم</th>
-        <th>آخر جرعة</th><th>الجاية</th><th>الحالة</th><th>إجراء</th></tr>`;
-
-  state.horm.forEach((h, i) => {
-    const st = hormStatus(h);
-    html += `<tr>
-      <td>${i+1}</td>
-      <td>${esc(h[0])}</td>
-      <td>${esc(h[1])}</td>
-      <td>${esc(h[2] || "-")}</td>
-      <td>${esc(h[3] || "-")}</td>
-      <td><input type="date" value="${esc(h[4] || "")}" data-change="horm-next" data-i="${i}"></td>
-      <td><span class="badge ${st.cls}">${st.text}</span></td>
-      <td class="btns">
-        <button class="action" data-act="log-horm" data-i="${i}">سجّل الجرعة</button>
-        <button class="action info" data-act="edit-horm" data-i="${i}">تعديل</button>
-        <button class="action del"  data-act="del-horm"  data-i="${i}">حذف</button>
-      </td></tr>`;
+function renderStero() {
+  const box = document.getElementById("steroList");
+  let html = `<table><tr><th>#</th><th>الاسم</th><th>الجرعة</th><th>كل كم يوم</th><th>آخر جرعة</th><th>الجاية</th><th>إجراء</th></tr>`;
+  stero.forEach((h, i) => {
+    html += `<tr><td>${i+1}</td><td>${h[0]}</td><td>${h[1]}</td><td>${h[2] || "-"}</td>
+      <td>${h[3] || "-"}</td><td>${h[4] || "-"}</td>
+      <td><button class="action" onclick="markStero(${i})">سجّل الجرعة</button>
+          <button class="action del" onclick="removeStero(${i})">حذف</button></td></tr>`;
   });
-
-  html += `</table></div>`;
+  html += `</table>`;
   box.innerHTML = html;
   renderDue();
 }
 
-function renderDue(){
+function renderDue() {
   const today = todayStr();
-  const dueH = state.horm.filter(h => h[4] && h[4] <= today);
-  const notTaken = state.vits.filter(v => v[2] !== today).length;
-
-  let html = "";
-  if(dueH.length){
-    html += `<div class="due">⚠️ جرعات مستحقة: ${dueH.map(h => esc(h[0])).join(" ، ")}</div>`;
+  const due = [];
+  stero.forEach(h => {
+    if (h[4] && h[4] <= today) due.push(h[0] + " (موعدها " + h[4] + ")");
+  });
+  const box = document.getElementById("dueBox");
+  if (due.length) {
+    box.innerHTML = `<div class="due">⚠️ جرعات مستحقة اليوم: ${due.join(" ، ")}</div>`;
+  } else {
+    box.innerHTML = "";
   }
-  if(state.vits.length && notTaken){
-    html += `<div class="due soft">💊 مكملات لم تُؤخذ اليوم: ${notTaken} من ${state.vits.length}</div>`;
-  }
-  $("dueBox").innerHTML = html;
 }
 
-function saveEx(){
-  const day  = $("t-day").value;
-  const name = val("t-ex");
-  const sets = val("t-sets");
-
-  if(!day){ toast("أضف يوماً أولاً"); return; }
-  if(!name){ toast("اسم التمرين مطلوب"); return; }
-
-  if(editEx && state.train[editEx.day] && state.train[editEx.day][editEx.i]){
-    state.train[editEx.day][editEx.i] = [name, sets];
-    if(editEx.day !== day){
-      const moved = state.train[editEx.day].splice(editEx.i, 1)[0];
-      (state.train[day] = state.train[day] || []).push(moved);
-    }
-    editEx = null;
-    toast("تم التعديل");
-  } else {
-    (state.train[day] = state.train[day] || []).push([name, sets]);
-    toast("تمت الإضافة");
-  }
-
-  save();
-  $("t-ex").value = ""; $("t-sets").value = "";
-  clearExEditUI();
+function addEx() {
+  const day = document.getElementById("t-day").value;
+  const ex = document.getElementById("t-ex").value.trim();
+  const sets = document.getElementById("t-sets").value.trim();
+  if (!ex) { alert("اسم التمرين مطلوب"); return; }
+  train[day] = train[day] || [];
+  train[day].push([ex, sets]);
+  saveData("train", train);
+  document.getElementById("t-ex").value = "";
+  document.getElementById("t-sets").value = "";
   renderTrain();
 }
 
-function clearExEditUI(){
-  editEx = null;
-  $("exFormTitle").textContent = "إضافة تمرين";
-  $("exSaveBtn").textContent = "إضافة";
-  $("exCancelBtn").classList.add("hidden");
-}
+function removeEx(day, i) { train[day].splice(i, 1); saveData("train", train); renderTrain(); }
 
-function startEditEx(day, i){
-  const ex = (state.train[day] || [])[i];
-  if(!ex) return;
-  editEx = { day, i };
-  $("t-day").value = day;
-  $("t-ex").value = ex[0] || "";
-  $("t-sets").value = ex[1] || "";
-  $("exFormTitle").textContent = "تعديل التمرين";
-  $("exSaveBtn").textContent = "حفظ التعديل";
-  $("exCancelBtn").classList.remove("hidden");
-  $("exForm").scrollIntoView({behavior:"smooth", block:"start"});
-}
-
-function addDay(){
-  const name = val("new-day");
-  if(!name){ toast("اكتب اسم اليوم"); return; }
-  if(state.train[name]){ toast("هذا اليوم موجود مسبقاً"); return; }
-  state.train[name] = [];
-  $("new-day").value = "";
-  save(); renderTrain();
-  toast("تمت إضافة اليوم");
-}
-
-function delDay(day){
-  if(!confirm("حذف " + day + " وكل تمارينه؟")) return;
-  delete state.train[day];
-  if(editEx && editEx.day === day) clearExEditUI();
-  save(); renderTrain();
-}
-
-function renameDay(day){
-  const n = prompt("الاسم الجديد لليوم:", day);
-  if(n === null) return;
-  const name = n.trim();
-  if(!name || name === day) return;
-  if(state.train[name]){ toast("الاسم مستخدم"); return; }
-
-  const rebuilt = {};
-  Object.keys(state.train).forEach(k => {
-    rebuilt[k === day ? name : k] = state.train[k];
-  });
-  state.train = rebuilt;
-  if(editEx && editEx.day === day) editEx.day = name;
-  save(); renderTrain();
-  toast("تم التعديل");
-}
-
-function renderTrain(){
-  const days = Object.keys(state.train);
-
-  const sel = $("t-day");
-  const prev = sel.value;
-  sel.innerHTML = days.length
-    ? days.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("")
-    : `<option value="">— أضف يوماً أولاً —</option>`;
-  if(days.includes(prev)) sel.value = prev;
-
-  const box = $("trainList");
-  if(!days.length){
-    box.innerHTML = `<div class="empty">لا توجد أيام. أضف يوماً من الأعلى.</div>`;
-    return;
-  }
-
+function renderTrain() {
+  const box = document.getElementById("trainList");
   let html = "";
-  days.forEach(day => {
-    const list = state.train[day] || [];
-    html += `<div class="card">
-      <div class="card-head">
-        <h3>${esc(day)} <span class="muted">(${list.length} تمرين)</span></h3>
-        <div class="btns">
-          <button class="action info" data-act="pick-day"   data-day="${esc(day)}">+ تمرين</button>
-          <button class="action warn" data-act="rename-day" data-day="${esc(day)}">تسمية</button>
-          <button class="action del"  data-act="del-day"    data-day="${esc(day)}">حذف اليوم</button>
-        </div>
-      </div>`;
-
-    if(!list.length){
-      html += `<p class="muted">لا يوجد تمارين</p>`;
-    } else {
-      html += `<div class="table-wrap"><table>
-        <tr><th>#</th><th>التمرين</th><th>العدّات</th><th>إجراء</th></tr>`;
-      list.forEach((ex, i) => {
-        html += `<tr>
-          <td>${i+1}</td>
-          <td>${esc(ex[0])}</td>
-          <td>${esc(ex[1] || "")}</td>
-          <td class="btns">
-            <button class="action info" data-act="edit-ex" data-day="${esc(day)}" data-i="${i}">تعديل</button>
-            <button class="action del"  data-act="del-ex"  data-day="${esc(day)}" data-i="${i}">حذف</button>
-          </td></tr>`;
+  Object.keys(train).forEach(day => {
+    html += `<div class="card"><h3>${day}</h3>`;
+    if (!train[day].length) html += `<p>لا يوجد تمارين</p>`;
+    else {
+      html += `<table><tr><th>#</th><th>التمرين</th><th>العدّات</th><th>حذف</th></tr>`;
+      train[day].forEach((ex, i) => {
+        html += `<tr><td>${i+1}</td><td>${ex[0]}</td><td>${ex[1] || ""}</td>
+          <td><button class="action del" onclick="removeEx('${day}', ${i})">حذف</button></td></tr>`;
       });
-      html += `</table></div>`;
+      html += `</table>`;
     }
     html += `</div>`;
   });
-
   box.innerHTML = html;
 }
 
-function openModal(mode){
-  modalMode = mode;
-  const m = $("modal");
-  m.classList.remove("hidden");
-  if(mode === "export"){
-    $("modalTitle").textContent = "نسخة احتياطية — انسخ النص واحفظه";
-    $("modalHint").textContent = "احفظ هذا النص في أي مكان (ملاحظات، واتساب...) لاستعادته لاحقاً.";
-    $("modalText").value = JSON.stringify(state, null, 1);
-  } else {
-    $("modalTitle").textContent = "استيراد البيانات";
-    $("modalHint").textContent = "الصق نص النسخة الاحتياطية ثم اضغط «استيراد من النص».";
-    $("modalText").value = "";
-    $("modalText").focus();
-  }
-}
-function closeModal(){ $("modal").classList.add("hidden"); }
-
-async function copyModalText(){
-  const ta = $("modalText");
-  try{
-    await navigator.clipboard.writeText(ta.value);
-    toast("تم النسخ ✓");
-  }catch(e){
-    ta.select();
-    try{ document.execCommand("copy"); toast("تم النسخ ✓"); }
-    catch(_){ toast("انسخ النص يدوياً"); }
-  }
+function renderAll() {
+  renderMeals(); renderVits(); renderStero(); renderTrain(); renderDue();
 }
 
-function importFromModal(){
-  const txt = $("modalText").value.trim();
-  if(!txt){ toast("الصق النص أولاً"); return; }
-  try{
-    const data = JSON.parse(txt);
-    if(!confirm("سيتم استبدال كل البيانات الحالية. متابعة؟")) return;
-    state = normalize(data);
-    save();
-    closeModal();
-    showTab(state.activeTab || "meals");
-    renderAll();
-    toast("تم الاستيراد بنجاح");
-  }catch(e){
-    toast("النص غير صحيح ✗");
-  }
-}
-
-function resetAll(){
-  if(!confirm("استعادة البيانات الافتراضية وحذف كل تعديلاتك؟")) return;
-  state = defaultState();
-  save();
-  clearMealForm(); clearVitForm(); clearHormForm(); clearExEditUI();
-  showTab("meals");
+function clearAll() {
+  if (!confirm("تريد مسح كل البيانات (الوجبات، الفيتامينات، الستيرويد، التمارين)؟")) return;
+  meals = DEFAULTS.meals;
+  vits = DEFAULTS.vits.map(v => [v[0], v[1], ""]);
+  stero = DEFAULTS.stero.map(h => [h[0], h[1], h[2], "", ""]);
+  train = DEFAULTS.train;
+  saveData("meals", meals);
+  saveData("vits", vits);
+  saveData("stero", stero);
+  saveData("train", train);
   renderAll();
-  toast("تمت الاستعادة");
 }
 
-document.addEventListener("click", function(e){
-  const btn = e.target.closest("[data-act]");
-  if(!btn) return;
-
-  const act = btn.dataset.act;
-  const i   = btn.dataset.i !== undefined ? parseInt(btn.dataset.i, 10) : -1;
-  const day = btn.dataset.day;
-
-  switch(act){
-    case "tab": showTab(btn.dataset.tab); break;
-    case "save-meal":   saveMeal(); break;
-    case "cancel-meal": clearMealForm(); break;
-    case "edit-meal":   startEditMeal(i); break;
-    case "del-meal":
-      if(confirm("حذف هذه الوجبة؟")){
-        state.meals.splice(i,1);
-        if(editMeal === i) clearMealForm();
-        save(); renderMeals();
-      }
-      break;
-    case "up-meal":   moveMeal(i, -1); break;
-    case "down-meal": moveMeal(i,  1); break;
-    case "save-vit":   saveVit(); break;
-    case "cancel-vit": clearVitForm(); break;
-    case "edit-vit":   startEditVit(i); break;
-    case "take-vit":
-      state.vits[i][2] = todayStr();
-      save(); renderVits();
-      toast("تم تسجيل الأخذ ✓");
-      break;
-    case "untake-vit":
-      state.vits[i][2] = "";
-      save(); renderVits();
-      break;
-    case "del-vit":
-      if(confirm("حذف هذا المكمل؟")){
-        state.vits.splice(i,1);
-        if(editVit === i) clearVitForm();
-        save(); renderVits();
-      }
-      break;
-    case "save-horm":   saveHorm(); break;
-    case "cancel-horm": clearHormForm(); break;
-    case "edit-horm":   startEditHorm(i); break;
-    case "log-horm":    logHorm(i); break;
-    case "del-horm":
-      if(confirm("حذف هذه الجرعة؟")){
-        state.horm.splice(i,1);
-        if(editHorm === i) clearHormForm();
-        save(); renderHorm();
-      }
-      break;
-    case "save-ex":   saveEx(); break;
-    case "cancel-ex": clearExEditUI(); break;
-    case "edit-ex":   startEditEx(day, i); break;
-    case "del-ex":
-      if(confirm("حذف هذا التمرين؟")){
-        state.train[day].splice(i,1);
-        if(editEx && editEx.day === day && editEx.i === i) clearExEditUI();
-        save(); renderTrain();
-      }
-      break;
-    case "pick-day":
-      $("t-day").value = day;
-      $("exForm").scrollIntoView({behavior:"smooth", block:"start"});
-      $("t-ex").focus();
-      break;
-    case "add-day":    addDay(); break;
-    case "del-day":    delDay(day); break;
-    case "rename-day": renameDay(day); break;
-    case "export": openModal("export"); break;
-    case "import": openModal("import"); break;
-    case "reset":  resetAll(); break;
-    case "modal-close":  closeModal(); break;
-    case "modal-copy":   copyModalText(); break;
-    case "modal-import": importFromModal(); break;
-  }
-});
-
-document.addEventListener("change", function(e){
-  const el = e.target.closest("[data-change]");
-  if(!el) return;
-  if(el.dataset.change === "horm-next"){
-    const idx = parseInt(el.dataset.i, 10);
-    if(state.horm[idx]) state.horm[idx][4] = el.value;
-    save(); renderHorm();
-  }
-});
-
-$("modal").addEventListener("click", function(e){
-  if(e.target === this) closeModal();
-});
-
-function renderAll(){
-  renderMeals();
-  renderVits();
-  renderHorm();
-  renderTrain();
-  renderDue();
+/* ===== طباعة/PDF ===== */
+function exportPDF() {
+  const w = window.open("", "_blank");
+  const name = playerName || "لاعب";
+  w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><title>${name}</title>
+  <style>body{font-family:Arial;padding:12px;} table{width:100%;border-collapse:collapse;margin:8px 0;} th,td{border:1px solid #333;padding:6px;text-align:center;font-size:13px;} th{background:#ddd;} h1{text-align:center;} h2{margin-top:12px;}</style>
+  </head><body><h1>${name} - برنامجي الرياضي</h1>
+  <p style="text-align:center;">التاريخ: ${todayStr()}</p>
+  <h2>النظام الغذائي</h2>
+  <table><tr><th>#</th><th>الوجبة</th><th>المكونات</th><th>سعرات</th><th>بروتين</th></tr>`);
+  meals.forEach((m, i) => w.document.write(`<tr><td>${i+1}</td><td>${m[0]}</td><td>${m[1] || ""}</td><td>${m[2] || ""}</td><td>${m[3] || ""}</td></tr>`));
+  w.document.write(`</table><h2>الفيتامينات</h2><table><tr><th>#</th><th>المكمل</th><th>وقت الأخذ</th><th>آخر مرة</th></tr>`);
+  vits.forEach((v, i) => w.document.write(`<tr><td>${i+1}</td><td>${v[0]}</td><td>${v[1] || ""}</td><td>${v[2] || ""}</td></tr>`));
+  w.document.write(`</table><h2>ستيرويد</h2><table><tr><th>#</th><th>الاسم</th><th>الجرعة</th><th>كل كم يوم</th><th>آخر جرعة</th><th>الجاية</th></tr>`);
+  stero.forEach((h, i) => w.document.write(`<tr><td>${i+1}</td><td>${h[0]}</td><td>${h[1]}</td><td>${h[2] || ""}</td><td>${h[3] || ""}</td><td>${h[4] || ""}</td></tr>`));
+  w.document.write(`</table><h2>التمارين</h2>`);
+  Object.keys(train).forEach(day => {
+    w.document.write(`<h3>${day}</h3><table><tr><th>#</th><th>التمرين</th><th>العدّات</th></tr>`);
+    train[day].forEach((ex, i) => w.document.write(`<tr><td>${i+1}</td><td>${ex[0]}</td><td>${ex[1] || ""}</td></tr>`));
+    w.document.write(`</table>`);
+  });
+  w.document.write(`</body></html>`);
+  w.document.close();
+  w.focus();
+  setTimeout(() => w.print(), 500);
 }
 
-(function init(){
-  clearMealForm();
-  clearVitForm();
-  clearHormForm();
-  clearExEditUI();
-  showTab(state.activeTab || "meals");
-  renderAll();
-})();
+/* ===== تصدير Word ===== */
+function exportWord() {
+  const name = playerName || "لاعب";
+  let html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' dir='rtl'>
+  <head><meta charset='utf-8'><title>${name}</title></head><body>
+  <h1 style="text-align:center;">${name} - برنامجي الرياضي</h1>
+  <p style="text-align:center;">التاريخ: ${todayStr()}</p>
+  <h2>النظام الغذائي</h2><table border="1" style="border-collapse:collapse;width:100%;">
+  <tr><th>#</th><th>الوجبة</th><th>المكونات</th><th>سعرات</th><th>بروتين</th></tr>`;
+  meals.forEach((m, i) => html += `<tr><td>${i+1}</td><td>${m[0]}</td><td>${m[1] || ""}</td><td>${m[2] || ""}</td><td>${m[3] || ""}</td></tr>`);
+  html += `</table><h2>الفيتامينات</h2><table border="1" style="border-collapse:collapse;width:100%;">
+  <tr><th>#</th><th>المكمل</th><th>وقت الأخذ</th><th>آخر مرة</th></tr>`;
+  vits.forEach((v, i) => html += `<tr><td>${i+1}</td><td>${v[0]}</td><td>${v[1] || ""}</td><td>${v[2] || ""}</td></tr>`);
+  html += `</table><h2>ستيرويد</h2><table border="1" style="border-collapse:collapse;width:100%;">
+  <tr><th>#</th><th>الاسم</th><th>الجرعة</th><th>كل كم يوم</th><th>آخر جرعة</th><th>الجاية</th></tr>`;
+  stero.forEach((h, i) => html += `<tr><td>${i+1}</td><td>${h[0]}</td><td>${h[1]}</td><td>${h[2] || ""}</td><td>${h[3] || ""}</td><td>${h[4] || ""}</td></tr>`);
+  html += `</table><h2>التمارين</h2>`;
+  Object.keys(train).forEach(day => {
+    html += `<h3>${day}</h3><table border="1" style="border-collapse:collapse;width:100%;">
+    <tr><th>#</th><th>التمرين</th><th>العدّات</th></tr>`;
+    train[day].forEach((ex, i) => html += `<tr><td>${i+1}</td><td>${ex[0]}</td><td>${ex[1] || ""}</td></tr>`);
+    html += `</table>`;
+  });
+  html += `</body></html>`;
+  const blob = new Blob([html], {type: "application/msword"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = (playerName || "برنامجي_الرياضي") + ".doc";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+renderAll();
+
+/* ===== تنبيه عند فتح التطبيق ===== */
+window.onload = () => {
+  setTimeout(() => {
+    const today = todayStr();
+    const due = stero.filter(h => h[4] && h[4] <= today);
+    if (due.length) {
+      alert("⚠️ تنبيه الستيرويد:\n" + due.map(h => "- " + h[0] + " موعدها " + h[4]).join("\n"));
+    }
+  }, 800);
+};
 </script>
 </body>
 </html>
